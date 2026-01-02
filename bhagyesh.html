@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Incredible India Tourism</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+/* ===== NAVBAR ===== */
+header{
+    background:#004d40;
+    padding:15px 30px;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav h1{color:#fff}
+nav a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    text-align:center;
+}
+.hero h2{
+    font-size:3rem;
+    text-shadow:2px 2px 10px #000;
+}
+.hero p{
+    font-size:1.2rem;
+    margin-top:10px;
+}
+
+/* ===== SECTIONS ===== */
+section{
+    padding:80px 40px;
+    text-align:center;
+}
+section h2{
+    margin-bottom:30px;
+    color:#004d40;
+}
+
+/* ===== DESTINATIONS ===== */
+.places{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.card{
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    border-radius:10px;
+    overflow:hidden;
+}
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.card h3{margin:10px}
+.card p{padding-bottom:10px}
+
+/* ===== ABOUT ===== */
+.about{
+    background:#e8f5e9;
+    font-size:1.1rem;
+}
+
+/* ===== CONTACT ===== */
+form{
+    max-width:500px;
+    margin:auto;
+}
+input,textarea,button{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+}
+button{
+    background:#004d40;
+    color:#fff;
+    border:none;
+    font-size:1rem;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#004d40;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<h1>Explore India</h1>
+<div>
+<a href="#home">Home</a>
+<a href="#places">Places</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<div id="home" class="hero"></div>
+
+<!-- DESTINATIONS -->
+<section id="places">
+<h2>Popular Tourist Places</h2>
+<div class="places">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1587502536263-9298c9c0f27a">
+<h3>Taj Mahal</h3>
+<p>Agra, Uttar Pradesh</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1548013146-72479768bada">
+<h3>Kerala Backwaters</h3>
+<p>Kerala</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+<h3>Goa Beach</h3>
+<p>Goa</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519681393784-d120267933ba">
+<h3>Himalayas</h3>
+<p>North India</p>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+<h2>About Indian Tourism</h2>
+<p>
+India is famous for its rich culture, historical monuments, beautiful beaches,
+snowy mountains, wildlife, and colorful festivals. Every state has its own
+unique traditions and attractions.
+</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea placeholder="Your Message" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 Incredible India Tourism</p>
+</footer>
+
+<script>
+/* HERO IMAGE SLIDER */
+const images=[
+"https://images.unsplash.com/photo-1509395176047-4a66953fd231",
+"https://images.unsplash.com/photo-1547721064-da6cfb341d50",
+"https://images.unsplash.com/photo-1551817958-20204b7fb783"
+];
+let i=0;
+const hero=document.querySelector('.hero');
+
+function changeImage(){
+    hero.style.backgroundImage=`url(${images[i]})`;
+    i=(i+1)%images.length;
+}
+changeImage();
+setInterval(changeImage,4000);
+</script>
+
+</body>
+</html>
